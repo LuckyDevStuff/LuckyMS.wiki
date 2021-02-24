@@ -5,7 +5,7 @@
 
 Example1 in multiple lines:
 #### Connect to mysql create a table with to columns (name, age) and disconnect.
-`
+`java
 // Connect to mysql server
 MySQLService service = new MySQLService("host", 3006, "username", "password").connect();
 
