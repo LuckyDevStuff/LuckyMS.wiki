@@ -1,8 +1,6 @@
 # LuckyMS
 ### Welcome to the LuckyMS Wiki.
 
-###Getting Started
-
 1.1 Create a connection to your mySQL service
 `MySQLService service = new MySQLService("yourHostName", 3006, "username", password);`
 
@@ -21,9 +19,18 @@
 2.3 Connect into a database. (Active ServiceConnection not needed)
 `service.connectToDB("name");`
 
+2.4 Close connection for database Object. (Active DatabaseConnection needed)
+`database.disconnect();`
+
+2.5 Open connection for database Object.
+`database.connect();`
+
+2.6 Test if DatabaseConnection is open.
+`database.isConnected();`
+
 3. Create Table if not exists. (Active database connection needed)
 
-You first need to create a class where you set the layout. As example, TestTableLayout.java.
+You first need to create a class where you define the layout. As example, TestTableLayout.java.
 
 In there you can use following statements:
 
@@ -43,3 +50,37 @@ Sets the column as a primary key.
 
 `@Comment("test") ...`
 Adds the comment "test" to the column.
+
+Parse a layout and create a table with it by using:
+`database.createTableIfNotExist("name", TestTableLayout.class);`
+
+Delete Table by using:
+`database.tryDeleteTable("name");`
+
+4. Tables (Active DatabaseConnection needed)
+
+Get table:
+`MySQLTable table = database.getTable("name");`
+
+Insert into table:
+`table.insert("column1", "column2");`
+
+Delete from table where is:
+`table.deleteAllWhereIs("columnname", "value");`
+
+Select * from column:
+`table.getContents("columnname");`
+
+Test if key exists in column:
+`table.exists("columnname", "key");`
+
+Update where is:
+`table.updateWhereIs("columnupdate", "valueupdate", "columnwhere", "valueis");`
+
+Get where is (use if you have set a primary key and/or want single results):
+`{l|s|b|i}GetWhereIs("column", "wherekey", "isvalue");`
+
+Get all where is (use if you havent set a primary key and expect to get multiple results):
+`{l|s}GetAllWhereIs("column", "wherekey", "value")`
+
+###That was all.
