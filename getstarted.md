@@ -30,12 +30,12 @@ TestTableLayout.java:
 public class TestTableLayout {
 
 @PrimaryKey
-@Comment("The name of the child")
+@Comment("The name of a person")
 @ColumnAttributes(ColumnType.VARCHAR, 16)
 Column name;
 
 @NotNull
-@Comment("The age of the child")
+@Comment("The age of a person")
 @ColumnAttributes(ColumnType.INT)
 Column age;
 
