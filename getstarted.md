@@ -1,6 +1,6 @@
 # LuckyMS Wiki
 ### Welcome to the LuckyMS wiki.
-
+`code`
 #### This page covers only the important things with examples to get started. If you want to learn it more advanced go to the home page.
 
 1. Example1 in multiple lines:
