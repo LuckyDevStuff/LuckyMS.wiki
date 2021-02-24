@@ -3,7 +3,7 @@
 
 #### This page covers only the important things with examples to get started. If you want to learn it more advanced go to the home page.
 
-1. Example1 in multiple lines:
+1. Example in multiple lines:
 * Connect to mysql create a table with to columns (name, age) and disconnect.
 
 ```java
@@ -17,6 +17,12 @@ service.disconnect();
 
 // We create a table with the given tablelayout class
 testdb.createTableIfNotExists("testname", TestTableLayout.class);
+```
+
+2. Example in single line:
+```java
+// Everything executed in one single line
+new MySQLService("host", 1000, "username", "password").connect().createDBIfNotExists("testdb").disconnect().connectToDB("testdb").createTableIfNotExists("testname", TestTableLayout.class)
 ```
 
 TestTableLayout.java:
