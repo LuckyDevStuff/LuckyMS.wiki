@@ -1,1 +1,1 @@
-### made by LuckyDevStuff
+Documentation written by LuckyDevStuff
