@@ -7,22 +7,34 @@
 
 
 1.1 Create a connection to your mySQL service
-`MySQLService service = new MySQLService("yourHostName", 3006, "username", password);`
+```java
+MySQLService service = new MySQLService("yourHostName", 3006, "username", password);
+```
 
 1.2 Open the service connection
-`service.connect();`
+```java
+service.connect();
+```
 
 1.3 Close the server connection
-`service.disconnect();`
+```java
+service.disconnect();
+```
 
 2.1 Create a database (Active ServiceConnection needed)
-`MySQLDatabase db = service.createDatabase("name");`
+```java
+MySQLDatabase db = service.createDatabase("name");
+```
 
 2.2 Delete a Database (Active ServiceConnection needed)
-`service.deleteDatabase("name")`
+```java
+service.deleteDatabase("name");
+```
 
 2.3 Connect into a database. (Active ServiceConnection not needed)
-`service.connectToDB("name");`
+```java
+service.connectToDB("name");
+```
 
 2.4 Close connection for database Object. (Active DatabaseConnection needed)
 `database.disconnect();`
