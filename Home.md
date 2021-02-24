@@ -71,12 +71,12 @@ database.createTableIfNotExists("name", YourTableLayout.class);
 @ColumnAttributes(ColumnType.VARCHAR, 16) 
 Column name;
 ```
-* Creates a column called "name" wich is type varchar(16)
+* Creates a column called "name" wich is type varchar(16) (Must always be used!)
 
 ```java
 @NotNull 
 @ColumnAttributes(ColumnType.VARCHAR, 16) 
-Column name; (Must be used.)
+Column name;
 ```
 * Sets the column to not null. (Not compatible with @Null.)
 
