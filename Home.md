@@ -3,7 +3,7 @@
 
 ***
 
-#### This page covers everything for the api. If you just want to get started go to the getstarted page.
+#### This page covers everything in the api. If you just want to get started go to the getstarted page.
 
 1. MySQLService Object
 
@@ -20,6 +20,11 @@ service.connect();
 * Close the server connection
 ```java
 service.disconnect();
+```
+
+* Check if is connected
+```java
+service.isConnected();
 ```
 
 * Create a database (Active ServiceConnection needed)
