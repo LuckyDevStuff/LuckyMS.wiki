@@ -5,61 +5,76 @@
 
 #### This page covers everything for the api. If you just want to get started go to the getstarted page.
 
+1. MySQLService Object
 
-1.1 Create a connection to your mySQL service
+* Create a connection to your mySQL service
 ```java
 MySQLService service = new MySQLService("yourHostName", 3006, "username", password);
 ```
 
-1.2 Open the service connection
+* Open the service connection
 ```java
 service.connect();
 ```
 
-1.3 Close the server connection
+* Close the server connection
 ```java
 service.disconnect();
 ```
 
-2.1 Create a database (Active ServiceConnection needed)
+* Create a database (Active ServiceConnection needed)
 ```java
-MySQLDatabase db = service.createDatabase("name");
+service.createDatabase("name");
 ```
 
-2.2 Delete a Database (Active ServiceConnection needed)
+* Delete a Database (Active ServiceConnection needed)
 ```java
 service.deleteDatabase("name");
 ```
 
-2.3 Connect into a database. (Active ServiceConnection not needed)
+* Connect into a database. (Active ServiceConnection not needed)
 ```java
-service.connectToDB("name");
+MySQLDatabase database = service.connectToDB("name");
 ```
 
-2.4 Close connection for database Object. (Active DatabaseConnection needed)
-`database.disconnect();`
+2. MySQLDatabase Object
 
-2.5 Open connection for database Object.
-`database.connect();`
+* Close connection for database Object. (Active DatabaseConnection needed)
+```java
+database.disconnect();
+```
 
-2.6 Test if DatabaseConnection is open.
-`database.isConnected();`
+* Open connection for database Object.
+```java
+database.connect();
+```
 
-3. Create Table if not exists. (Active database connection needed)
+* Get if DatabaseConnection is open.
+```java
+database.isConnected();
+```
+
+* Create Table if not exists. (Active database connection needed)
 
 You first need to create a class where you define the layout. As example, TestTableLayout.java.
 
 In there you can use following statements:
 
-`@ColumnAttributes(ColumnType.VARCHAR, 16) Column name;`
+```java
+@ColumnAttributes(ColumnType.VARCHAR, 16) Column name;
+```
 Creates a column called "name" wich is type varchar(16)
 
 The ... stands for the column declaration.
 
-`@NotNull ...`
+```java
+@NotNull ...
+```
 Sets the column to not null.
 
-`@Null ...`
+```java
+@Null ...
+```
 Sets the column to null.
 
 `@PrimaryKey ...`
