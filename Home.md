@@ -56,7 +56,15 @@ database.connect();
 database.isConnected();
 ```
 
-* Create Table if not exists. (Active database connection needed)
+* Delete a table
+```java
+// Without errors ignored
+database.deleteTable("name");
+// With errors ignored
+database.tryDeleteTable("name");
+```
+
+* Create table if not exists. (Active database connection needed)
 ```java
 database.createTableIfNotExists("name", YourTableLayout.class);
 ```
@@ -100,31 +108,46 @@ Column name;
 ```
 * Adds the comment "test" to the column. (Everywhere useable.)
 
+***
 
-4. Tables (Active DatabaseConnection needed)
+4. MySQLTableObject (Active DatabaseConnection needed)
 
 Get table:
-`MySQLTable table = database.getTable("name");`
+```java
+MySQLTable table = database.getTable("name");
+```
 
 Insert into table:
-`table.insert("column1", "column2");`
+```java
+table.insert("column1", "column2");
+```
 
 Delete from table where is:
-`table.deleteAllWhereIs("columnname", "value");`
+```java
+table.deleteAllWhereIs("columnname", "value");
+```
 
 Select * from column:
-`table.getContents("columnname");`
+```java
+table.getContents("columnname");
+```
 
 Test if key exists in column:
-`table.exists("columnname", "key");`
+```java
+table.exists("columnname", "key");
+```
 
 Update where is:
-`table.updateWhereIs("columnupdate", "valueupdate", "columnwhere", "valueis");`
+```java
+table.updateWhereIs("columnupdate", "valueupdate", "columnwhere", "valueis");
+```
 
 Get where is (use if you have set a primary key and/or want single results):
-`{l|s|b|i}GetWhereIs("column", "wherekey", "isvalue");`
+```java
+{l|s|b|i}GetWhereIs("column", "wherekey", "isvalue");
+```
 
 Get all where is (use if you havent set a primary key and expect to get multiple results):
-`{l|s}GetAllWhereIs("column", "wherekey", "value")`
-
-### That was all.
+```java
+{l|s}GetAllWhereIs("column", "wherekey", "value")
+```
