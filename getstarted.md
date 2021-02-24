@@ -4,7 +4,7 @@
 #### This page covers only the important things with examples to get started. If you want to learn it more advanced go to the home page.
 
 Example1 in multiple lines:
-#### Connect to mysql create a table with to columns (name, age) and disconnect.
+### Connect to mysql create a table with to columns (name, age) and disconnect.
 `MySQLService service = new MySQLService("host", 3006, "username", "password").connect();
 
 // Create the database if not exists and connect to it.
