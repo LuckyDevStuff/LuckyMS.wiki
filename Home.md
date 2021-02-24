@@ -1,8 +1,7 @@
 # LuckyMS
 ### Welcome to the LuckyMS Wiki.
 
-## This covers everything for the api.
-## If you just want to get started go to the getstarted page.
+#### This page covers everything for the api. If you just want to get started go to the getstarted page.
 
 1.1 Create a connection to your mySQL service
 `MySQLService service = new MySQLService("yourHostName", 3006, "username", password);`
