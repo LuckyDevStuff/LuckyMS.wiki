@@ -16,10 +16,12 @@ MySQLDatabase testdb = service.createDBIfNotExists("testdb").connectToDB("testdb
 service.disconnect();
 
 // We create a table with the given tablelayout class
-testdb.createTableIfNotExists("testname", TestTableLayout.class);```
+testdb.createTableIfNotExists("testname", TestTableLayout.class);
+```
 
 TestTableLayout.java:
-`public class TestTableLayout {
+```java
+public class TestTableLayout {
 
 @PrimaryKey
 @Comment("The name of the child")
@@ -31,4 +33,5 @@ Column name;
 @ColumnAttributes(ColumnType.INT)
 Column age;
 
-}`
+}
+```
