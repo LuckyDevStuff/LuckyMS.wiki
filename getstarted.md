@@ -1,12 +1,13 @@
 # LuckyMS Wiki
 ### Welcome to the LuckyMS wiki.
-`code`
+
 #### This page covers only the important things with examples to get started. If you want to learn it more advanced go to the home page.
 
 1. Example1 in multiple lines:
 * Connect to mysql create a table with to columns (name, age) and disconnect.
 
-`MySQLService service = new MySQLService("host", 3006, "username", "password").connect();
+* ```java
+MySQLService service = new MySQLService("host", 3006, "username", "password").connect();
 
 // Create the database if not exists and connect to it.
 MySQLDatabase testdb = service.createDBIfNotExists("testdb").connectToDB("testdb");
@@ -15,7 +16,7 @@ MySQLDatabase testdb = service.createDBIfNotExists("testdb").connectToDB("testdb
 service.disconnect();
 
 // We create a table with the given tablelayout class
-testdb.createTableIfNotExists("testname", TestTableLayout.class);`
+testdb.createTableIfNotExists("testname", TestTableLayout.class);```
 
 TestTableLayout.java:
 `public class TestTableLayout {
