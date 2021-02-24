@@ -37,6 +37,8 @@ service.deleteDatabase("name");
 MySQLDatabase database = service.connectToDB("name");
 ```
 
+***
+
 2. MySQLDatabase Object
 
 * Close connection for database Object. (Active DatabaseConnection needed)
@@ -55,39 +57,49 @@ database.isConnected();
 ```
 
 * Create Table if not exists. (Active database connection needed)
+```java
+database.createTableIfNotExists("name", YourTableLayout.class);
+```
 
-You first need to create a class where you define the layout. As example, TestTableLayout.java.
+***
 
-In there you can use following statements:
+3. TableLayout Class
+
+* Create a new class called {tablename}TableLayout.class. There you can specify the table structure like following:
 
 ```java
+@ColumnAttributes(ColumnType.VARCHAR, 16) 
+Column name;
+```
+* Creates a column called "name" wich is type varchar(16)
+
+```java
+@NotNull 
+@ColumnAttributes(ColumnType.VARCHAR, 16) 
+Column name; (Must be used.)
+```
+* Sets the column to not null. (Not compatible with @Null.)
+
+```java
+@Null
+@ColumnAttributes(ColumnType.VARCHAR, 16) 
+Column name;
+```
+* Sets the column to null. (Not compatible with @NotNull.)
+
+```java
+@PrimaryKey
+@ColumnAttributes(ColumnType.VARCHAR, 16) 
+Column name;
+```
+* Sets the column as a primary key.(Use only on one column.)
+
+```java
+@Comment("test")
 @ColumnAttributes(ColumnType.VARCHAR, 16) Column name;
 ```
-Creates a column called "name" wich is type varchar(16)
+* Adds the comment "test" to the column. (Everywhere useable.)
 
-The ... stands for the column declaration.
-
-```java
-@NotNull ...
-```
-Sets the column to not null.
-
-```java
-@Null ...
-```
-Sets the column to null.
-
-`@PrimaryKey ...`
-Sets the column as a primary key.
-
-`@Comment("test") ...`
-Adds the comment "test" to the column.
-
-Parse a layout and create a table with it by using:
-`database.createTableIfNotExist("name", TestTableLayout.class);`
-
-Delete Table by using:
-`database.tryDeleteTable("name");`
 
 4. Tables (Active DatabaseConnection needed)
 
