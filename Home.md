@@ -1,6 +1,9 @@
 # LuckyMS
 ### Welcome to the LuckyMS Wiki.
 
+## This covers everything for the api.
+## If you just want to get started go to the getstarted page.
+
 1.1 Create a connection to your mySQL service
 `MySQLService service = new MySQLService("yourHostName", 3006, "username", password);`
 
@@ -83,4 +86,4 @@ Get where is (use if you have set a primary key and/or want single results):
 Get all where is (use if you havent set a primary key and expect to get multiple results):
 `{l|s}GetAllWhereIs("column", "wherekey", "value")`
 
-###That was all.
+### That was all.
