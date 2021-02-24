@@ -5,8 +5,7 @@
 
 Example1 in multiple lines:
 #### Connect to mysql create a table with to columns (name, age) and disconnect.
-`// Connect to mysql server
-MySQLService service = new MySQLService("host", 3006, "username", "password").connect();
+`MySQLService service = new MySQLService("host", 3006, "username", "password").connect();
 
 // Create the database if not exists and connect to it.
 MySQLDatabase testdb = service.createDBIfNotExists("testdb").connectToDB("testdb");
