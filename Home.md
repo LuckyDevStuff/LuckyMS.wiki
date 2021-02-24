@@ -112,22 +112,22 @@ Column name;
 
 4. MySQLTableObject (Active DatabaseConnection needed)
 
-Get table:
+* Get table:
 ```java
 MySQLTable table = database.getTable("name");
 ```
 
-Insert into table:
+* Insert into table:
 ```java
-table.insert("column1", "column2");
+table.insert("value1", "value2");
 ```
 
-Delete from table where is:
+* Delete from table where is:
 ```java
 table.deleteAllWhereIs("columnname", "value");
 ```
 
-Select * from column:
+* Select \* from column:
 ```java
 table.getContents("columnname");
 ```
@@ -137,17 +137,17 @@ Test if key exists in column:
 table.exists("columnname", "key");
 ```
 
-Update where is:
+* Update where is:
 ```java
 table.updateWhereIs("columnupdate", "valueupdate", "columnwhere", "valueis");
 ```
 
-Get where is (use if you have set a primary key and/or want single results):
+* Get where is (use if you have set a primary key and/or want single results):
 ```java
 {l|s|b|i}GetWhereIs("column", "wherekey", "isvalue");
 ```
 
-Get all where is (use if you havent set a primary key and expect to get multiple results):
+* Get all where is (use if you havent set a primary key and expect to get multiple results):
 ```java
 {l|s}GetAllWhereIs("column", "wherekey", "value")
 ```
